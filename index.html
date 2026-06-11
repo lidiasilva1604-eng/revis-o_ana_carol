@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano ENEM 2026 - Ana Carolina</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap');
+:root{
+  --bg:#FFF8F8;
+  --card:#FFFFFF;
+  --surface:#FEF0F0;
+  --border:#F5D7D7;
+  --navy:#1A1A2E;
+  --pink:#E8436A;
+  --pink2:#FF6B8A;
+  --peach:#FFB347;
+  --lilac:#C084FC;
+  --mint:#34D399;
+  --gold:#F59E0B;
+  --text:#2D1B2E;
+  --muted:#9B7B9B;
+  --radius:16px;
+  --shadow:0 4px 24px rgba(232,67,106,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* COUNTDOWN */
+#cb{position:sticky;top:0;z-index:200;background:linear-gradient(90deg,var(--pink),#C2185B);padding:9px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cbl{color:rgba(255,255,255,0.85);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;white-space:nowrap}
+.cbd{color:#fff;font-size:22px;font-weight:900;white-space:nowrap}
+.pt{flex:1;height:5px;background:rgba(255,255,255,0.25);border-radius:99px;overflow:hidden}
+.pf{height:100%;background:#FFD6E0;border-radius:99px;transition:width 1s ease}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,#1A1A2E 0%,#2D1B2E 50%,#1A1A2E 100%);
+  overflow:hidden;position:relative;padding:44px 20px 36px;text-align:center;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%,rgba(232,67,106,0.2) 0%,transparent 60%),
+             radial-gradient(ellipse at 80% 20%,rgba(192,132,252,0.15) 0%,transparent 50%);
+  pointer-events:none;
+}
+/* estrelinhas decorativas */
+.hero::after{
+  content:'✦ ✦ ✦';position:absolute;top:16px;left:50%;transform:translateX(-50%);
+  color:rgba(255,214,224,0.35);font-size:10px;letter-spacing:12px;
+}
+.hero-tag{
+  display:inline-block;
+  background:rgba(232,67,106,0.2);border:1px solid rgba(232,67,106,0.4);
+  border-radius:99px;padding:5px 16px;font-size:11px;font-weight:800;
+  color:#FFB3C6;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:24px;font-weight:700;color:#fff;line-height:1.3;
+  letter-spacing:.2px;
+}
+.hero h1 em{
+  color:var(--pink2);font-style:normal;
+  background:linear-gradient(90deg,#FF6B8A,#C084FC);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-top:10px;letter-spacing:.3px}
+.hero-phrase{
+  font-size:15px;font-weight:800;color:#FFD6E0;margin-top:18px;
+  font-style:italic;letter-spacing:.2px;
+}
+.hero-stats{
+  display:flex;justify-content:center;gap:8px;margin-top:22px;flex-wrap:wrap;
+}
+.hst{
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);
+  border-radius:12px;padding:10px 16px;text-align:center;
+}
+.hst .hv{display:block;font-size:22px;font-weight:900;color:#fff;line-height:1}
+.hst .hl{font-size:10px;color:rgba(255,255,255,0.45);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+
+/* LEGENDA */
+.ld{display:flex;gap:6px;padding:12px 16px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--border)}
+.li{display:flex;align-items:center;gap:6px;background:var(--surface);border-radius:99px;padding:5px 12px;white-space:nowrap;flex-shrink:0;border:1px solid var(--border)}
+.ldot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.li span{font-size:11px;font-weight:700;color:var(--muted)}
+
+/* GRID SEMANAS */
+.sl{padding:20px 18px 8px;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px 16px}
+@media(min-width:560px){.sg{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:800px){.sg{grid-template-columns:repeat(6,1fr)}}
+.sb{
+  background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);
+  padding:14px 8px;cursor:pointer;text-align:center;transition:all .2s;
+  position:relative;box-shadow:var(--shadow);
+}
+.sb:hover{transform:translateY(-3px);border-color:var(--pink);box-shadow:0 8px 28px rgba(232,67,106,0.15)}
+.sb.active{border-color:var(--pink);background:linear-gradient(135deg,#FFF0F3,#FFF8F8);box-shadow:0 0 0 3px rgba(232,67,106,0.12)}
+.sb .se{font-size:22px}
+.sb .sn{font-size:10px;font-weight:800;color:var(--pink);text-transform:uppercase;margin-top:4px;letter-spacing:.5px}
+.sb .snm{font-size:10px;font-weight:700;color:var(--text);margin-top:2px;line-height:1.2}
+.sb .sd{position:absolute;top:6px;right:6px;font-size:12px}
+
+/* DETAIL */
+#det{padding:0 16px 40px;display:none}
+#det.visible{display:block}
+.shdr{
+  border-radius:var(--radius);padding:22px;margin-bottom:14px;
+  background:linear-gradient(135deg,var(--navy),#2D1B2E);
+  position:relative;overflow:hidden;
+}
+.shdr::before{
+  content:'';position:absolute;top:-20px;right:-20px;width:120px;height:120px;
+  border-radius:50%;background:rgba(232,67,106,0.15);
+}
+.shdr::after{
+  content:'';position:absolute;bottom:-30px;left:20px;width:80px;height:80px;
+  border-radius:50%;background:rgba(192,132,252,0.1);
+}
+.shdr .stag{font-size:10px;font-weight:800;color:rgba(255,182,193,0.8);text-transform:uppercase;letter-spacing:1px}
+.shdr h2{font-family:'Playfair Display',serif;font-size:22px;color:#fff;margin-top:5px}
+.shdr .sbadge{display:inline-block;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:99px;padding:3px 12px;font-size:10px;font-weight:700;color:rgba(255,255,255,0.55);margin-top:10px}
+
+/* TABS */
+.dtabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px}
+.dtab{
+  background:var(--card);border:1.5px solid var(--border);border-radius:99px;
+  padding:7px 16px;cursor:pointer;font-family:'Nunito',sans-serif;
+  font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap;transition:all .15s;
+}
+.dtab.active{background:var(--pink);border-color:var(--pink);color:#fff}
+
+/* MISSION CARD */
+.mc{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;box-shadow:var(--shadow)}
+.mhdr{padding:16px 20px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.dbadge{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.fl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+.mhdr h3{font-size:17px;font-weight:900;color:var(--navy);margin-top:3px;line-height:1.2}
+.mb{padding:18px 20px;display:flex;flex-direction:column;gap:16px}
+
+/* SECTION TITLES */
+.bt{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:7px;color:var(--muted)}
+.bt::before{content:'';display:block;width:3px;height:13px;border-radius:2px;background:var(--pink)}
+
+/* VIDEOS */
+.vl{display:flex;flex-direction:column;gap:7px}
+.vi{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:12px;padding:11px 13px;text-decoration:none;transition:all .15s;border:1px solid var(--border)}
+.vi:hover{background:#FFE0EA;border-color:var(--pink);transform:translateX(2px)}
+.vt{width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.vn .vtl{font-size:12px;font-weight:800;color:var(--navy)}
+.vn .vm{font-size:10px;color:var(--muted);margin-top:1px}
+.vn .vc{font-size:10px;font-weight:700;margin-top:1px;color:var(--pink)}
+
+/* ATIVIDADE */
+.al{display:block;background:var(--surface);border-radius:12px;padding:13px;text-decoration:none;transition:all .15s;border:1px solid var(--border);border-left:3px solid var(--pink)}
+.al:hover{background:#FFE0EA}
+.al .at{font-size:13px;font-weight:800;color:var(--navy)}
+.al .as{font-size:10px;color:var(--muted);margin-top:3px}
+
+/* ESPANHOL */
+.espb{background:var(--surface);border-radius:12px;padding:14px;border:1px solid var(--border);border-top:3px solid var(--mint)}
+.espb .etag{font-size:10px;font-weight:800;color:var(--mint);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.espb .etit{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.espb .etx{font-size:12px;color:var(--muted);line-height:1.6}
+.espb a{color:var(--mint);font-weight:700;text-decoration:none}
+
+/* REDACAO */
+.redb{background:var(--surface);border-radius:12px;padding:14px;border:1px solid var(--border);border-top:3px solid var(--peach)}
+.redb .rtag{font-size:10px;font-weight:800;color:var(--peach);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.redb .rtit{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.redb .rtx{font-size:12px;color:var(--muted);line-height:1.6}
+.redb a{color:var(--peach);font-weight:700;text-decoration:none}
+
+/* EXERCICIO */
+.exb{background:var(--surface);border-radius:12px;padding:14px;border:1px solid var(--border);border-top:3px solid var(--lilac)}
+.exb .xtag{font-size:10px;font-weight:800;color:var(--lilac);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.exb .xtit{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.exb .xtx{font-size:12px;color:var(--muted);line-height:1.6}
+.exb a{color:var(--lilac);font-weight:700;text-decoration:none}
+
+/* DESAFIO */
+.dsb{
+  background:linear-gradient(135deg,#FFF0F3,#FDF4FF);
+  border-radius:12px;padding:14px;border:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.dsb::before{content:'\2728';position:absolute;right:14px;top:10px;font-size:18px;opacity:.5}
+.dsb .dtag{font-size:10px;font-weight:800;color:var(--pink);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px}
+.dsb .dtxt{font-size:13px;font-weight:800;color:var(--navy)}
+
+/* BOTÃO */
+.cbtn{
+  width:100%;padding:14px;border:1.5px solid var(--border);border-radius:12px;
+  font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;
+  cursor:pointer;transition:all .2s;background:transparent;color:var(--muted);
+}
+.cbtn.done{
+  background:linear-gradient(90deg,var(--pink),var(--lilac));
+  border-color:transparent;color:#fff;
+}
+.cbtn:hover:not(.done){border-color:var(--pink);color:var(--pink);background:var(--surface)}
+
+/* FOOTER */
+footer{
+  text-align:center;padding:28px 16px 50px;
+  font-size:12px;color:var(--muted);
+  border-top:1px solid var(--border);
+  background:linear-gradient(180deg,transparent,#FFF0F3);
+}
+footer b{color:var(--pink)}
+</style>
+</head>
+<body>
+<div id="cb">
+  <div class="cbl">ENEM em</div>
+  <div class="cbd" id="dc">-</div>
+  <div class="pt"><div class="pf" id="pf" style="width:0%"></div></div>
+  <div class="cbl" id="dl">dias</div>
+</div>
+<div class="hero">
+  <div class="hero-tag">&#10024; ENEM 2026 &bull; Ana Carolina &#10024;</div>
+  <h1>O plano de revis&atilde;o da<br><em>Ana Carolina</em><br>pro ENEM</h1>
+  <div class="hero-sub">10 de junho &rarr; 8 de novembro &bull; Projeto Social</div>
+  <div class="hero-phrase">&#127775; Cada dia estudado é um passo mais perto do seu sonho. &#127775;</div>
+  <div class="hero-stats">
+    <div class="hst"><span class="hv">18</span><span class="hl">Semanas</span></div>
+    <div class="hst"><span class="hv">90</span><span class="hl">Aulas</span></div>
+    <div class="hst"><span class="hv">1</span><span class="hl">Materia/dia</span></div>
+    <div class="hst"><span class="hv">18</span><span class="hl">Redacoes</span></div>
+  </div>
+</div>
+<div class="ld">
+  <div class="li"><div class="ldot" style="background:#E8436A"></div><span>Segunda</span></div>
+  <div class="li"><div class="ldot" style="background:#FF6B8A"></div><span>Terca</span></div>
+  <div class="li"><div class="ldot" style="background:#34D399"></div><span>Quarta</span></div>
+  <div class="li"><div class="ldot" style="background:#C084FC"></div><span>Quinta</span></div>
+  <div class="li"><div class="ldot" style="background:#1A1A2E"></div><span>Sexta</span></div>
+</div>
+<div class="sl">Selecione a semana</div>
+<div class="sg" id="sg"></div>
+<div id="det">
+  <div class="shdr" id="shdr"></div>
+  <div class="dtabs" id="dtabs"></div>
+  <div class="mc" id="mc"></div>
+</div>
+<footer>&#128150; Feito pra <b>Ana Carolina</b> &bull; ENEM 2026 &bull; Vai arrasar! &#127775;</footer>
+<script>
+var DC=['#E8436A','#FF6B8A','#34D399','#C084FC','#1A1A2E'];
+var DN=['Segunda','Terca','Quarta','Quinta','Sexta'];
+var DM=['Portugues e Lit.','Matematica','Hist./Geo./Fil.','Bio./Fis./Quim.','Redacao + Espanhol'];
+var DE=['&#128216;','&#128208;','&#127757;','&#129514;','&#9999;'];
+</script>
+<script id="dados">
+var ESP = [
+  {t:"Vocabulario e falsos cognatos", tx:"Embarazada significa gravida. Borracha significa bebada. Resolva 3 questoes do ENEM sobre falsos cognatos em espanhol.", u:"https://www.youtube.com/@professornoslen/search?query=espanhol+enem"},
+  {t:"Interpretacao de texto em espanhol", tx:"O ENEM testa leitura, nao fluencia. Pratique identificar tema, ideia principal e conectivos como sin embargo, ademas, por lo tanto.", u:"https://www.youtube.com/@professornoslen/search?query=espanhol+interpretacao+enem"},
+  {t:"Conectivos em espanhol", tx:"Sin embargo = porem. Ademas = alem disso. Por lo tanto = portanto. Encontre-os em textos e reescreva em portugues.", u:"https://www.youtube.com/@Descomplica/search?query=espanhol+conectivos+enem"},
+  {t:"Generos textuais em espanhol", tx:"O ENEM apresenta cronicas, noticias, charges e poemas em espanhol. Identifique o genero e o proposito comunicativo de cada texto.", u:"https://www.youtube.com/@professornoslen/search?query=espanhol+generos+textuais"},
+  {t:"Inferencia de vocabulario pelo contexto", tx:"Voce nao precisa saber toda palavra - aprenda a inferir pelo contexto. Resolva questoes do ENEM sem usar dicionario.", u:"https://www.youtube.com/@professornoslen/search?query=espanhol+inferencia+vocabulario"},
+  {t:"Verbos e tempos verbais", tx:"Identificar o tempo verbal muda o sentido do texto. Pratique com questoes que pedem o significado de verbos conjugados.", u:"https://www.youtube.com/@Descomplica/search?query=espanhol+verbos+enem"},
+  {t:"Ironias e figuras de linguagem", tx:"Charges e tirinhas em espanhol usam ironia, metafora e humor. Resolva questoes do ENEM com recursos estilisticos.", u:"https://www.youtube.com/@professornoslen/search?query=espanhol+ironia+enem"},
+  {t:"Variantes do espanhol", tx:"O ENEM usa textos de varios paises. Conheca diferencas entre o espanhol da Espanha, Mexico, Argentina e Cuba.", u:"https://www.youtube.com/@Descomplica/search?query=espanhol+variantes+enem"},
+  {t:"Texto cientifico em espanhol", tx:"Textos cientificos aparecem no ENEM em espanhol. Pratique questoes que misturam vocabulario cientifico com argumentacao.", u:"https://www.youtube.com/@professornoslen/search?query=espanhol+texto+cientifico"},
+  {t:"Texto literario - poesia e conto", tx:"Garcia Marquez, Neruda e Borges aparecem no ENEM. Leia um trecho curto e responda questoes de interpretacao.", u:"https://www.youtube.com/@professornoslen/search?query=espanhol+poesia+conto+enem"},
+  {t:"Discurso direto e indireto", tx:"Saber distinguir o que o autor diz e o que ele cita e fundamental. Resolva questoes sobre discurso direto e indireto em espanhol.", u:"https://www.youtube.com/@Descomplica/search?query=espanhol+discurso+direto+enem"},
+  {t:"Anuncios e publicidade em espanhol", tx:"Identifique o publico-alvo, o objetivo e os recursos persuasivos de anuncios em espanhol.", u:"https://www.youtube.com/@professornoslen/search?query=espanhol+publicidade+enem"},
+  {t:"Intertextualidade em espanhol", tx:"O ENEM adora cruzar textos. Resolva questoes em que um texto em espanhol dialoga com imagem, charge ou outro texto.", u:"https://www.youtube.com/@professornoslen/search?query=espanhol+intertextualidade"},
+  {t:"Texto politico e jornalistico", tx:"Textos sobre democracia, direitos humanos e meio ambiente em espanhol. Pratique com questoes de provas anteriores.", u:"https://www.youtube.com/@Descomplica/search?query=espanhol+texto+jornalistico+enem"},
+  {t:"Simulado completo: 5 questoes", tx:"Faca um simulado com 5 questoes de espanhol do ENEM de anos anteriores com tempo de 20 minutos. Corrija e anote os erros.", u:"https://www.youtube.com/@professornoslen/search?query=simulado+espanhol+enem"},
+  {t:"Estrategias para gabaritar espanhol", tx:"Tecnicas para resolver qualquer questao mesmo sem falar o idioma: cognatos, contexto, estrutura textual e eliminacao.", u:"https://www.youtube.com/@professornoslen/search?query=estrategia+espanhol+enem"},
+  {t:"Revisao final: questoes dificeis", tx:"Resolva as questoes de espanhol mais dificeis das ultimas edicoes. Foco em ironia, metafora e vocabulario tecnico.", u:"https://www.youtube.com/@professornoslen/search?query=espanhol+questoes+dificeis+enem"},
+  {t:"Gabarito comentado ENEM 2024", tx:"Assista a correcao completa das questoes de espanhol do ENEM mais recente e compare com as suas respostas.", u:"https://www.youtube.com/@professornoslen/search?query=gabarito+espanhol+enem+2024"}
+];
+
+var RED = [
+  {t:"Como NAO zerar na redacao do ENEM", i:"AULA ESPECIAL: entenda as 5 competencias e os erros que zeram a prova. Escreva 5 linhas de introducao sobre tecnologia e juventude garantindo que nenhum erro zero esteja presente.", u:"https://www.youtube.com/watch?v=2ukOzhZhKrQ"},
+  {t:"Tecnologia e desigualdade no Brasil", i:"Discuta como a falta de acesso a tecnologia aprofunda desigualdades. Inclua proposta com os 5 elementos obrigatorios.", u:"https://www.youtube.com/@Descomplica/search?query=redacao+tecnologia+desigualdade+enem"},
+  {t:"Urbanizacao e exclusao das periferias", i:"Escreva sobre os desafios de quem vive na periferia. Use dados reais e conecte com direitos humanos.", u:"https://www.youtube.com/@Descomplica/search?query=redacao+urbanizacao+periferia"},
+  {t:"A crise ambiental e a responsabilidade coletiva", i:"Aborde a destruicao dos biomas brasileiros. Mostre o papel do Estado, da sociedade e dos individuos.", u:"https://www.youtube.com/@Descomplica/search?query=redacao+crise+ambiental"},
+  {t:"Fake news e desinformacao", i:"Como a desinformacao ameaca a democracia? Proponha solucoes concretas com dados reais.", u:"https://www.youtube.com/@Descomplica/search?query=redacao+fake+news+enem"},
+  {t:"O legado da escravidao e o racismo estrutural", i:"Conecte historia com atualidade: como a escravidao ainda molda as desigualdades raciais no Brasil?", u:"https://www.youtube.com/@Descomplica/search?query=redacao+racismo+estrutural"},
+  {t:"Acesso a educacao como direito fundamental", i:"Quais obstaculos impedem jovens de concluir os estudos? Proponha politicas publicas eficazes.", u:"https://www.youtube.com/@Descomplica/search?query=redacao+educacao+direito"},
+  {t:"Quimica dos alimentos e riscos a saude", i:"Agrotoxicos e ultraprocessados: quais os impactos na saude da populacao mais pobre?", u:"https://www.youtube.com/@Descomplica/search?query=redacao+quimica+alimentos+saude"},
+  {t:"Biotecnologia: avancos e limites eticos", i:"CRISPR, transgenicos e vacinas: qual o limite etico das intervencoes geneticas?", u:"https://www.youtube.com/@Descomplica/search?query=redacao+biotecnologia+etica"},
+  {t:"Invisibilidade dos grupos marginalizados", i:"Como a midia representa ou ignora grupos vulneraveis? Quais os impactos dessa invisibilidade?", u:"https://www.youtube.com/@Descomplica/search?query=redacao+invisibilidade+midia"},
+  {t:"O papel do Estado nos direitos sociais", i:"O Estado brasileiro tem cumprido seu dever de garantir saude, educacao e seguranca a todos?", u:"https://www.youtube.com/@Descomplica/search?query=redacao+estado+direitos+sociais"},
+  {t:"Violencia urbana e vulnerabilidade da juventude", i:"A violencia afeta desproporcionalmente jovens negros e perifericos. Proponha solucoes que respeitam direitos humanos.", u:"https://www.youtube.com/@Descomplica/search?query=redacao+violencia+urbana+juventude"},
+  {t:"Envelhecimento da populacao (ENEM 2025)", i:"Tema do ENEM 2025 - domine! Aborde previdencia, saude e mercado de trabalho no contexto demografico.", u:"https://www.youtube.com/@Descomplica/search?query=redacao+envelhecimento+populacao"},
+  {t:"Apostas esportivas (bets) e impacto social", i:"Endividamento, vicio e impacto em familias vulneraveis: como regular as bets no Brasil?", u:"https://www.youtube.com/@Descomplica/search?query=redacao+apostas+esportivas+bets"},
+  {t:"Literatura na formacao do cidadao", i:"A leitura literaria forma cidadaos criticos e empaticos. Argumente sobre sua importancia nas escolas publicas.", u:"https://www.youtube.com/@professornoslen/search?query=redacao+literatura+formacao"},
+  {t:"Simulado livre - tema a sua escolha", i:"Escolha qualquer tema e escreva uma redacao completa em 50 minutos. Use tudo que aprendeu.", u:"https://www.youtube.com/@Descomplica/search?query=simulado+redacao+enem"},
+  {t:"Inclusao de pessoas neurodivergentes", i:"Autismo, TDAH e outras condicoes: quais os desafios no ambiente escolar e de trabalho?", u:"https://www.youtube.com/@Descomplica/search?query=redacao+neurodiversidade+inclusao"},
+  {t:"Revisao final - redacao nota 1000", i:"Releia suas melhores redacoes. Reescreva a melhor do zero com todas as correcoes. Objetivo: nota maxima.", u:"https://www.youtube.com/@Descomplica/search?query=redacao+nota+1000+revisao+final"}
+];
+
+// LEGENDA DOS LINKS:
+// Semanas 1-5: IDs reais verificados (youtube.com/watch?v=ID)
+// Semanas 6-18: busca no canal correto (youtube.com/@CANAL/search?query=TEMA)
+// Canais usados: @professornoslen, @Descomplica, @MeSalva, @maismatemática, @biologiatotal, @seliganessahistoria, @xequematenem
+
+var SEMANAS = [
+ {n:1,e:"&#128216;",t:"Semana 1",d:[
+  {f:"Generos Textuais + Como Nao Zerar",v:[{t:"Video sugerido 1",c:"Professor Noslen",d:"ver duracao",e:"&#9999;",u:"https://www.youtube.com/watch?v=2ukOzhZhKrQ"},{t:"Video sugerido 2",c:"Professor Noslen",d:"ver duracao",e:"&#128216;",u:"https://www.youtube.com/watch?v=PEOKP3J2vfM"},{t:"Video sugerido 3",c:"Descomplica",d:"ver duracao",e:"&#127919;",u:"https://www.youtube.com/watch?v=wewdmqFnDok"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=hpC30Nkwus8",ex:{tl:"Exercicio Especial: Mapeie os 5 zeros",tx:"Liste os 5 motivos que zeram a redacao do ENEM e escreva um exemplo do que NAO fazer em cada um. Depois escreva 5 linhas de introducao sobre tecnologia e juventude.",u:"https://www.youtube.com/watch?v=2ukOzhZhKrQ"},ds:"Resolver questoes de provas anteriores"},
+  {f:"Funcao do 1o Grau",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=4q2N2HzSivA"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=6jZVKO4Gd2o"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=1I7Dckv0zAU&list=PLK0JJEbpe5K6nx6YKhkoKbCNKKdtFERUm"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=1pDfSGDMH-A&list=PLK0JJEbpe5K6nx6YKhkoKbCNKKdtFERUm&index=2",ds:"Resolver questoes de provas anteriores"},
+  {f:"Globalizacao e Espaco Urbano",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=4Bc3KVXJZzA"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=fPSieNhzqoI"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=yH93E0WLCBc"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=g-DEwpP2xuM"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=R7CGkau0Vgw",au2:"https://www.youtube.com/watch?v=B8zpXpfY6nk",ds:"Resolver questoes de provas anteriores"},
+  {f:"Cadeias Alimentares e Ecologia",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=9cOQZGRbJYI"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=WnYiSdtmz2c"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=7opxQ9hGA6Q"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=9ldD4WJ2-ok"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=KKELP-3_Dlk",au2:"https://www.youtube.com/watch?v=hSp3JFNs50g",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redacao Sem.1 + Espanhol",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=LVrVVuRR9ho"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=uvZvp8dI9JM"}],at:"Faca a Redacao da semana",au:"",esp:{t:"Espanhol ENEM",u:"https://www.youtube.com/watch?v=kgLfmFz2n0s"},ds:"Resolver questoes de provas anteriores"}
+ ]},
+ {n:2,e:"&#128208;",t:"Semana 2",d:[
+  {f:"Figuras de Linguagem e Interpretacao",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=jOuCvHqtQBU"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=dyhSYWyQ0Vg"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=6AaiYNjIOf4"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=glPhVO3NbM4",ds:"Resolver questoes de provas anteriores"},
+  {f:"Funcao do 2o Grau e Exponencial",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=hgKTmAO-k7E"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=6cbAFV9sAYQ"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=mX3Xeq4QEyQ"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=E5v4d0Q8pXU",au2:"https://www.youtube.com/watch?v=muZMmT84w-A",au3:"https://www.youtube.com/watch?v=t5hHHUENcB8&list=PLK0JJEbpe5K4c8lLzf84yfWtKgUXiqp3p",ds:"Resolver questoes de provas anteriores"},
+  {f:"Brasil Colonia e Escravidao",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=VofLIlRK6vI"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=I8sRO8QlN4c"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=kQHNfY7EfQs",ds:"Resolver questoes de provas anteriores"},
+  {f:"Cinematica e Energia",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=D6gB4jnx9Wc"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=Mz4s3JDIv8A"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=8tvn3QnrjFQ"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=zIxf6sox_hg&list=PLB3A362A163C31A8A"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=Qvahj3yfQO4",au2:"https://www.youtube.com/watch?v=o0YMdwLwbak",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redacao Sem.2 + Espanhol",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=OkTqVz8h42g"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=d34itHg3TMA"}],at:"Faca a Redacao da semana",au:"",esp:{t:"Espanhol ENEM",u:"https://www.youtube.com/@professornoslen/search?query=espanhol+enem"},ds:"Resolver questoes de provas anteriores"}
+ ]},
+ {n:3,e:"&#127757;",t:"Semana 3",d:[
+  {f:"Intertextualidade e Funcoes da Linguagem",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=DS5r3S_jGY0"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=WUHfO8zx2bI"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=a_XRuRE5tXM&t=95s",au2:"https://www.youtube.com/watch?v=QXjMg0EO94w&t=3s",ds:"Resolver questoes de provas anteriores"},
+  {f:"Logaritmo e Estatistica",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=uNe81VZvqJg&list=PLf1lowbdbFIDbvBg91YxL2haH5Y_lD-Yz"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=Kz1sRozc0jQ&list=PLf1lowbdbFICIRAScInvwnkZfFlCyBMuL"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=nppEni5ZEac",au2:"https://www.youtube.com/watch?v=ekzNBFOrfrc",ds:"Resolver questoes de provas anteriores"},
+  {f:"Primeira Republica e Era Vargas",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=1olQ37UbFW4"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=p2k3HnxeSok"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=grBDvWg7mCg",au2:"https://www.youtube.com/watch?v=9L014M6guEo",ds:"Resolver questoes de provas anteriores"},
+  {f:"Ciclos Biogeoquimicos e Relacoes Ecologicas",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=XvdePktAui8&list=PLXXIkklJqmKk--d4CNCMCcjOymKKVGNQC"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=ojt_jm-no9k",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redacao Sem.3 + Espanhol",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=proposta+intervencao+enem"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=redacao+urbanizacao+enem"}],at:"Faca a Redacao da semana",au:"",esp:{t:"Espanhol ENEM",u:"https://www.youtube.com/watch?v=jIkqydudNXM"},ds:"Resolver questoes de provas anteriores"}
+ ]},
+ {n:4,e:"&#129514;",t:"Semana 4",d:[
+  {f:"Modernismo e Literatura Brasileira",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=D8xQel1nhxg"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=iZ_OrvvJbKY"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=WmOICqpg4Rg"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=YlqUollEjyo"},{t:"Video sugerido 5",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=bQiS0HlnuX4"},{t:"Video sugerido 6",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=nzNytK7yVD4"},{t:"Video sugerido 7",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=SCaLPh22X8U"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=Jh_P19RsGqg",ds:"Resolver questoes de provas anteriores"},
+  {f:"Geometria Plana e Espacial",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@xequematenem/search?query=geometria+plana+enem"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@xequematenem/search?query=geometria+espacial+enem"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=rEaJONQlYYQ",ds:"Resolver questoes de provas anteriores"},
+  {f:"Biomas Brasileiros e Meio Ambiente",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=L-bw0GMiO7o&list=PL4DCFYkdvahJCiOz4Wo2lVZdqow8-kR6s"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=TBxn77BYWpo"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=F-GgPGvyTek"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=yktUyC7Yqog&t=38s"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=wbUG1xXVGOg",au2:"https://www.youtube.com/watch?v=2IXv1OECjzo",ds:"Resolver questoes de provas anteriores"},
+  {f:"Funcoes Organicas e Ligacoes Quimicas",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=funcoes+organicas+enem"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=ligacoes+quimicas+enem"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=5eyVwuUXp6E",au2:"https://www.youtube.com/watch?v=Ax6V45oI6iE",au3:"https://www.youtube.com/watch?v=dk5hSYi3s7E",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redacao Sem.4 + Espanhol",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=repertorio+sociocultural+redacao"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=redacao+meio+ambiente+enem"}],at:"Faca a Redacao da semana",au:"https://www.youtube.com/watch?v=XyW8ecNMF_s",esp:{t:"Espanhol ENEM",u:"https://www.youtube.com/watch?v=d34itHg3TMA&t=7s"},ds:"Resolver questoes de provas anteriores"}
+ ]},
+ {n:5,e:"&#128202;",t:"Semana 5",d:[
+  {f:"Romantismo e Realismo",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@professornoslen/search?query=romantismo+enem"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@professornoslen/search?query=realismo+machado+enem"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=B5oVgLGKO9Y",au2:"https://www.youtube.com/watch?v=wk0EKmf-eMU",au3:"https://www.youtube.com/watch?v=l50LbWpdWIo",au4:"https://www.youtube.com/watch?v=pkc2MP-sHT4",ds:"Resolver questoes de provas anteriores"},
+  {f:"Trigonometria e Geometria Analitica",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@xequematenem/search?query=trigonometria+enem"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@xequematenem/search?query=geometria+analitica+enem"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=Ab-snIqRXiw",au2:"https://www.youtube.com/watch?v=TbCO8UMhcKE",au3:"https://www.youtube.com/watch?v=kZQ0ky46XAM&list=PLPIrZ8oiufIuuwvPyMmfh-Bvb5See-MFc",ds:"Resolver questoes de provas anteriores"},
+  {f:"Iluminismo e Filosofia",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=1IChUwbKsOg"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=hKd4dGljaFA"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=IToW1fMfuwY"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=vafkgQYoGeA"},{t:"Video sugerido 5",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=TzevK3BpA3A"},{t:"Video sugerido 6",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=oWrzvAXNPxo"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=4Pmbj8D2eNQ",au2:"https://www.youtube.com/watch?v=6Tko0XD1rFs",ds:"Resolver questoes de provas anteriores"},
+  {f:"DNA Genetica e Mendel",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=LVrX8vYrODU&list=PLXXIkklJqmKmL2G7MGxpLq1ZN0qpkfHkN"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=2rqEmRrtkYc"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=kA298wUU7Ms&list=PLBeDi4xHURWEGfiiq0tEeuZJOz_vx4BC_",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redacao Sem.5 + Espanhol",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=erros+comuns+redacao+enem"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@professornoslen/search?query=espanhol+inferencia+enem"}],at:"Faca a Redacao da semana",au:"",esp:{t:"Espanhol ENEM",u:"https://www.youtube.com/@professornoslen/search?query=espanhol+enem"},ds:"Resolver questoes de provas anteriores"}
+ ]},
+ {n:6,e:"&#127963;",t:"Semana 6",d:[
+  {f:"Slam Poetry e Literatura Contemporanea",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@professornoslen/search?query=slam+poetry+literatura+enem"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@professornoslen/search?query=literatura+contemporanea+enem"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=BzuV5yJoXB4",au2:"https://www.youtube.com/watch?v=eAqFtby3PQ0",au3:"https://www.youtube.com/watch?v=nzVxLaJFT14",au4:"https://www.youtube.com/watch?v=nTgIW-E-1Rs",ds:"Resolver questoes de provas anteriores"},
+  {f:"Probabilidade e Analise Combinatoria",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@xequematenem/search?query=probabilidade+enem"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@xequematenem/search?query=analise+combinatoria+enem"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=f7WKY_m7cBE",au2:"https://www.youtube.com/watch?v=_rthatdWDpQ",au3:"https://www.youtube.com/watch?v=J2l-maye44w&list=PLDm_egNr6VY2bvbDHuVSDy_PiHZzJxMDt",ds:"Resolver questoes de provas anteriores"},
+  {f:"Durkheim Weber Marx e Cidadania",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=s9rk_2TbWAY"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=2zwXhDCuJgs"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=rIDG6g1spSE&t=20s"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=o4WmwI8QkU4"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=2vpNbOItgHs",au2:"https://www.youtube.com/watch?v=s4yEgq-JxgY",au3:"https://www.youtube.com/watch?v=vJaZEH6fRWc",ds:"Resolver questoes de provas anteriores"},
+  {f:"Termologia e Eletrodinamica",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=termologia+enem"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=eletrodinamica+enem"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@MeSalva/search?query=termologia+eletrodinamica+enem"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=jScGKzvdeF8",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redacao Sem.6 + Espanhol",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=RhyRUAj6F9o"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=X_YTg05S7Fw"}],at:"Faca a Redacao da semana",au:"",esp:{t:"Espanhol ENEM",u:"https://www.youtube.com/watch?v=LsykEq_XEsg"},ds:"Resolver questoes de provas anteriores"}
+ ]},
+ {n:7,e:"&#9999;",t:"Semana 7",d:[
+  {f:"Regionalismo e Vidas Secas",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=PGXGcOqZQe0&t=202s"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=41vuYScVVKw"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=ezmxgg5AWSo",ds:"Resolver questoes de provas anteriores"},
+  {f:"Graficos Tabelas e Porcentagem",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@xequematenem/search?query=graficos+tabelas+enem"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@xequematenem/search?query=porcentagem+enem"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=XzZGAwfKs_k",au2:"https://www.youtube.com/watch?v=GZbcnrDko3w",au3:"https://www.youtube.com/watch?v=ffi2FcdxKiA",au4:"https://www.youtube.com/watch?v=kHJMDHZJuTA",ds:"Resolver questoes de provas anteriores"},
+  {f:"Populacao e Migracoes",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=k0_DHtg_Ffc"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=cYFtCPn_Mzg"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=XfjPDQRZ8v4"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=jd_Pq49Zrm4"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=LbdUSjF5m2A",au2:"https://www.youtube.com/watch?v=KJL0QjIzmvg",ds:"Resolver questoes de provas anteriores"},
+  {f:"Estequiometria e Reacoes Organicas",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=estequiometria+enem"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=reacoes+organicas+enem"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=XBI868NXMks",au2:"https://www.youtube.com/watch?v=aYx1atDehXA",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redacao Sem.7 + Espanhol",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=j4P8NyPRuQ4"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=RTthrALVakQ"}],at:"Faca a Redacao da semana",au:"",esp:{t:"Espanhol ENEM",u:"https://www.youtube.com/watch?v=sxzZphiJkug"},ds:"Resolver questoes de provas anteriores"}
+ ]},
+ {n:8,e:"&#129516;",t:"Semana 8",d:[
+  {f:"Ondas Optica e Espelhos",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=ondas+mecanicas+enem"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=optica+espelhos+enem"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@MeSalva/search?query=ondas+optica+enem"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=aDVhkTD1rPY",au2:"https://www.youtube.com/watch?v=IXEKYaN_i60",au3:"https://www.youtube.com/watch?v=d8au5Mq8tzk",au4:"https://www.youtube.com/watch?v=sZD8OlvabmU",ds:"Resolver questoes de provas anteriores"},
+  {f:"Evolucao e Biotecnologia",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=wrPcm5FseGo&list=PLXXIkklJqmKkim9sooxLnIfjM9UVFh-yn"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=NZcr6am5O8k"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=rtzteToOj0o&list=PLqwq07EZrtjPQ0xKhdN_sjqZAffflD1Eq",au2:"https://www.youtube.com/watch?v=grihEeeuHxk",au3:"https://www.youtube.com/watch?v=yt8Opvra5-A&list=PLqwq07EZrtjNXfq3C8wUSZmijs7rr8zbA",ds:"Resolver questoes de provas anteriores"},
+  {f:"Desigualdade Social e SUS",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=DlME0zz3pW0"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=YJaEz2qBveY"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=V6LAmzD3CbY"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=jqcbU3vR0OU"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=PWvwlVlSZgM",ds:"Resolver questoes de provas anteriores"},
+  {f:"Ditadura e Redemocratizacao",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=q7E4XrfGGnE"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=Uzll0FBEKuM"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=0A8fvJKzhcc"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=uvZTBrOckD0",au2:"https://www.youtube.com/watch?v=AsdqKjAEqGs",au3:"https://www.youtube.com/watch?v=TwF-iIGAElA",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redacao Sem.8 + Espanhol",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=FpOWhGCWIFU"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=mga0Ros4O1Q"}],at:"Faca a Redacao da semana",au:"",esp:{t:"Escute musicas em espanhol",u:"https://www.youtube.com/results?search_query=musicas+espanhol+aprender"},ds:"Resolver questoes de provas anteriores"}
+ ]},
+ {n:9,e:"&#128240;",t:"Semana 9",d:[
+  {f:"Texto Publicitario e Semiotica",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=7YBA9h2-438"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=M2H35DwkR6o"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=BhFic-YkXOA"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=_4iE9Ki-ITI"},{t:"Video sugerido 5",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=JFUBx2QsEhg&list=PLf1lowbdbFIAnt2fnN8-QJ1xkFKwQFf9n"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=W3XrpIRTgzA",au2:"https://www.youtube.com/watch?v=X0SUzsV-1bg",ds:"Resolver questoes de provas anteriores"},
+  {f:"Lancamentos e Eletricidade",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=lancamento+obliquo+enem"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=circuitos+eletricos+enem"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=JdZWd6jiq-4",au2:"https://www.youtube.com/watch?v=_appu_Dsuu4",ds:"Resolver questoes de provas anteriores"},
+  {f:"Diversidade Cultural e Heranca",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=CqrQE0VNmm8"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=VzjQEIKrkp8"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=SG8CH_NQk5Q"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=qKgnhm56qTU"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=0-QMd9tKfxY",au2:"https://www.youtube.com/watch?v=KZIN872z39w",ds:"Resolver questoes de provas anteriores"},
+  {f:"Solucoes Quimicas e Acidos Bases",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=dQuNnTuNdzw"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=1zy34NQYtZA"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=5kaZrJfzQ2M"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=bTwz4KHsRTA"},{t:"Video sugerido 5",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=HbeijJh6A0E"},{t:"Video sugerido 6",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=riQoW22yMO4"},{t:"Video sugerido 7",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=GyKBezBZhek"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=8B-UPJ2oCjE",au2:"https://www.youtube.com/watch?v=7_LW4ZT7EJg",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redacao Sem.9 + Espanhol",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=YbOFWa56P3M&t=5s"}],at:"Faca a Redacao da semana",au:"",esp:{t:"Resolva questoes de anos anteriores",u:"https://www.youtube.com/@professornoslen/search?query=simulado+espanhol+enem"},ds:"Resolver questoes de provas anteriores"}
+ ]},
+ {n:10,e:"&#127963;",t:"Semana 10",d:[
+  {f:"Historia Geral: Idade Antiga e Media",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=7vtO3gjsC4Y&list=PLG3vV0_rQm5O9l2e78UJ3h13gtHLLGy38"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=Q8YTbaDUq-Q"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=CTIs_RSPr84"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=6dqmWqmdqJk"},{t:"Video sugerido 5",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=bpArabQHqA4&t=53s"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=rIUGn4qzGSw",au2:"https://www.youtube.com/watch?v=28bJ2_JQkig",au3:"https://www.youtube.com/watch?v=IJdwh48w0JI",ds:"Resolver questoes de provas anteriores"},
+  {f:"Progressao Aritmetica e Geometrica",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=ByihuRMs-uc"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=ByihuRMs-uc&t=5s"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=3MuCYHkJvKE"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=RSixf97dzhc"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=YMF3GxMG31g&list=PLK0JJEbpe5K6nzQq_Nq8nDuuev0Yemoay",au2:"https://www.youtube.com/watch?v=pdAVS08S9To",ds:"Resolver questoes de provas anteriores"},
+  {f:"Historia Geral: Idade Moderna e Contemporanea",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=U2PaNszvdXU&list=PL2SaFgYshpr-QoUqodQJnHKhsh4Kz4vZY"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=pHCXdGZeouw"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=K03-rdxQqWQ"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=t6nJNv-pNr8&list=PLFuFkIt74TOFsDWJsCXREbf4Lu2hl9o8p"},{t:"Video sugerido 5",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=I8q0S_XGwdg&list=PLhNztTLchEeFKYQbT9ouS2g3KuYnLVLrN"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=JSwgbdykiIA&t=43s",au2:"https://www.youtube.com/watch?v=6LJYNMDwJaE",ds:"Resolver questoes de provas anteriores"},
+  {f:"Leis de Newton",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=86N2RDgL_z0"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=5AEZCsEAopY"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=yhIL_numOX0"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=tHpq8vKhoeA"},{t:"Video sugerido 5",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=uP-45aBxCXM"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=q6-0cMBO8Ys",au2:"https://www.youtube.com/watch?v=Y6i-aFYjBqs",au3:"https://www.youtube.com/watch?v=DSvBPysQqEQ",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redacao Sem.10 + Espanhol",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=OES-jCmSTrg&list=PLSRhqSHKm-yuu7_6I2QS9sh4xGWtwiWJO"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=BdxLMbM5W8I"}],at:"Faca a Redacao da semana",au:"",esp:{t:"Espanhol ENEM",u:"https://www.youtube.com/watch?v=2LGHZQs96w0"},ds:"Resolver questoes de provas anteriores"}
+ ]},
+ {n:11,e:"&#128293;",t:"Semana 11",d:[
+  {f:"Revolucoes e Guerras Mundiais",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=9UWhEjeQs40"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=ppInSLfkRWo"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=t6nJNv-pNr8&t=17s"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=Xi8Vj7aDcvg"},{t:"Video sugerido 5",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=Mzb-TIfKeW0&t=1s"},{t:"Video sugerido 6",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=75eeykQFbdU"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=giS-_mQpN10",au2:"https://www.youtube.com/watch?v=KIpRI5ewRLY",au3:"https://www.youtube.com/watch?v=UpAhgJQKroE",au4:"https://www.youtube.com/watch?v=4G7gKAxodEE",ds:"Resolver questoes de provas anteriores"},
+  {f:"Media Mediana Moda e Desvio Padrao",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=WXRhARulQpQ"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=jczTzuP-rVE"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=utoBGJcHj9A"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=uNe81VZvqJg&list=PLf1lowbdbFIDbvBg91YxL2haH5Y_lD-Yz",au2:"https://www.youtube.com/watch?v=QzbMgq3svAE&list=PLrzB-zHlu3aDKCXDUXJglSKLj2Wwn0y8M",ds:"Resolver questoes de provas anteriores"},
+  {f:"Imperialismo e Entreguerras",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=8OZhwSCp_Z8"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=Wk0_iydV5qo"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=608WuWDe_dY"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=bU_RdmtPYUM"},{t:"Video sugerido 5",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=XQXnixDXvjQ&t=35s"},{t:"Video sugerido 6",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=TTq6yzDH4gM"},{t:"Video sugerido 7",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=zw-naoRG0Mk"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=LbxMbbiskSU",au2:"https://www.youtube.com/watch?v=eXv4zncGK9s",ds:"Resolver questoes de provas anteriores"},
+  {f:"Estados Fisicos da Quimica",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=estados+fisicos+materia+enem"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=mudancas+estado+fisico+enem"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@MeSalva/search?query=estados+fisicos+quimica+enem"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=ouooK7v8HnM",au2:"https://www.youtube.com/watch?v=pl60Z_0Iot0",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redacao Sem.11 + Espanhol",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=lJiO5vTPq3Y"}],at:"Faca a Redacao da semana",au:"",esp:{t:"Espanhol ENEM",u:"https://www.youtube.com/watch?v=SBCpXPT8mdk"},ds:"Resolver questoes de provas anteriores"}
+ ]},
+ {n:12,e:"&#127757;",t:"Semana 12",d:[
+  {f:"Guerra Fria e Processos de Independencia",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=su6TAPF0PS0"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=eQ08AS5ZHQQ&t=44s"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=47DL0DVy28M"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=UDgOX2IKji8",au2:"https://www.youtube.com/watch?v=e8n_LzueWCg",au3:"https://www.youtube.com/watch?v=fe_1N97GWXQ",ds:"Resolver questoes de provas anteriores"},
+  {f:"Cartografia mapas coordenadas e escalas",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=ZI2GIWgxiG4"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=tR_rXa4BdpE"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=zHxRW7xdgbs"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=fMKDKd2sBMg"},{t:"Video sugerido 5",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=ezRpJaoEZKY"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=GR2NZ-icPNs",ds:"Resolver questoes de provas anteriores"},
+  {f:"Etica e Moral conceitos filosoficos",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=fkIRqIynRE0&list=PLPNLvl90MqKRyRbs5dCPx2M7NdgR4Kd5e&index=2"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=07pEiRymoLk"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=SmzqRlgo02s"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=5H6ZLFJb5RY",au2:"https://www.youtube.com/watch?v=T0ZdMP3DVos",ds:"Resolver questoes de provas anteriores"},
+  {f:"Optica",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=optica+geometrica+enem"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@MeSalva/search?query=espelhos+lentes+optica+enem"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=optica+questoes+enem"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=sZD8OlvabmU&t=35s",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redacao Sem.12 + Espanhol",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=PHdMo7be_uo"}],at:"Faca a Redacao da semana",au:"",esp:{t:"Espanhol ENEM",u:"https://www.youtube.com/watch?v=Vuwa2Q2pSK0"},ds:"Resolver questoes de provas anteriores"}
+ ]},
+ {n:13,e:"&#127981;",t:"Semana 13",d:[
+  {f:"Periodo Liberal Jango e Ditadura Brasileira",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=jarNzMrn3HE&t=6s"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=0zgUvhGq7ZM&t=22s"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=phR8Lys4g8E"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=DAxqtxYnqU0"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=h34761Mk2yA",au2:"https://www.youtube.com/watch?v=hZHhNZ4CdbI",au3:"https://www.youtube.com/watch?v=9TLk08jbsIo",ds:"Resolver questoes de provas anteriores"},
+  {f:"Relevo Brasileiro",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=XtH2NzCg1e4"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=hYkIOihM2yA"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=CYyB9PGgyIc"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=g_1rOBoYPpI",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redemocratizacao e Movimentos Sociais",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=4Lt-v2NCkL8"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=nu505BvywsU"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=t0LfREH2mwU"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=1Iir1CmnhpA"},{t:"Video sugerido 5",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=-EGDMVZoLcI"},{t:"Video sugerido 6",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=V0ynSMamKo4"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=tqmp8PDDeaM",au2:"https://www.youtube.com/watch?v=1hA5nPd6Inc",ds:"Resolver questoes de provas anteriores"},
+  {f:"Fisiologia Humana e Microbiologia",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=HuX4YySqRmg&list=PLXXIkklJqmKnPR69EvV7KTbGVlY2tT6zQ"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=jTcsW7gHIO8"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=FjqksBI0Ic0"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=WBeFrlvRVYU"},{t:"Video sugerido 5",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=RYzuuPC0sGc"},{t:"Video sugerido 6",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=4-xzdCHok2o&list=PLB8O5C6G5pCMmPG-gXfrTl4mSDhGiFu5U"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=Ijb2CVy_-y0",au2:"https://www.youtube.com/watch?v=JDCl37YVdKY",au3:"https://www.youtube.com/watch?v=pkoxn69uFXE",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redacao Sem.13 + Espanhol",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=7RsQNw2poSg"}],at:"Faca a Redacao da semana",au:"",esp:{t:"Espanhol ENEM",u:"https://www.youtube.com/watch?v=YO0gYfZa_Nc"},ds:"Resolver questoes de provas anteriores"}
+ ]},
+ {n:14,e:"&#129514;",t:"Semana 14",d:[
+  {f:"Selecao Natural e Evolucao",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=xGL1NPw9ANA"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=NOBaD0hCGYU&list=PL8Sb1J47vKz6CAVoJA-J3UCrhBT0HJbX4"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=kEq8hQMuo1g&list=PLY5fwlH9PJRrnNvtYY-UxJU8TNu89LJvL",ds:"Resolver questoes de provas anteriores"},
+  {f:"Industrializacao Brasileira",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=b8TlLqb07xs&list=PLoTRa_0e-isfeWlXXmE8jQZcU76wmmwuf"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=1O-R9ndFuTs",ds:"Resolver questoes de provas anteriores"},
+  {f:"Impactos Ambientais e Sustentabilidade",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@biologiatotal/search?query=impactos+ambientais+enem"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=sustentabilidade+quimica+enem"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=kyPD3yze4DQ",au2:"https://www.youtube.com/watch?v=hDySm55vLwY",ds:"Resolver questoes de provas anteriores"},
+  {f:"Eletricidade e Magnetismo",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=DOHUL_ddpNM"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=7HD_ms3wEkE"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=KbVHwv2jw64"},{t:"Video sugerido 4",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=5EzzE-E-168"},{t:"Video sugerido 5",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=dKEo3Ru1qls"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=gY5FTHuT8pM",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redacao Sem.14 + Espanhol",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=vJ_6qtvHCUg"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=eVE4KzTmznw"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=g4f6eYXxEFQ"}],at:"Faca a Redacao da semana",au:"",esp:{t:"Espanhol ENEM",u:"https://www.youtube.com/watch?v=Cn-3MhFKGaw"},ds:"Resolver questoes de provas anteriores"}
+ ]},
+ {n:15,e:"&#128203;",t:"Semana 15",d:[
+  {f:"Movimentos Sociais Direitos Humanos e Diversidade",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=WSryyc9OiWQ"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=Y2uzjv9-Euk"},{t:"Video sugerido 3",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=KMaT5UY3qC4"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=aaguqAfL6AA",ds:"Resolver questoes de provas anteriores"},
+  {f:"Fisico-Quimica Solucoes Calor e Energia",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=hxciSW_B8Hw"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=hm2KIlUizF0&list=PLzjR7HXQnrccMTouGfeOkrVdfhoBkzau2",ds:"Resolver questoes de provas anteriores"},
+  {f:"Industrializacao Mundial e Movimentos Culturais",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=2MIwmh_hBt4"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=CxwkO369Oig",ds:"Resolver questoes de provas anteriores"},
+  {f:"Microbiologia Saude e Impactos Quimicos",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=6Ug32AjUnzc"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=I98CWy4FLEQ",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redacao Sem.15 + Espanhol",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=Vt9529R5DiI"}],at:"Faca a Redacao da semana",au:"",esp:{t:"Espanhol ENEM",u:"https://www.youtube.com/watch?v=rh81z39sBwA"},ds:"Resolver questoes de provas anteriores"}
+ ]},
+ {n:16,e:"&#128293;",t:"Semana 16",d:[
+  {f:"Reta Final: Linguagens",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=wSTuQIFBW7o"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=O0TTbXCTg-I",ds:"Resolver questoes de provas anteriores"},
+  {f:"Reta Final: Matematica",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=A7zaDMih6c0"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=A7zaDMih6c0",ds:"Resolver questoes de provas anteriores"},
+  {f:"Reta Final: Humanas",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=lEctK9UQl4M"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=xc2kVg_OTu8",ds:"Resolver questoes de provas anteriores"},
+  {f:"Reta Final: Natureza",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=S5O-_kHn3W0"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=S5O-_kHn3W0",au2:"https://www.youtube.com/watch?v=1xGoJpP-Eqk",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redacao Sem.16 + Espanhol",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=tIK0-HrPyxY"}],at:"Faca a Redacao da semana",au:"",esp:{t:"Espanhol ENEM",u:"https://www.youtube.com/watch?v=TQSMfRoH0XU"},ds:"Resolver questoes de provas anteriores"}
+ ]},
+ {n:17,e:"&#9889;",t:"Semana 17",d:[
+  {f:"Provas Completas: Linguagens 2023/24",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@professornoslen/search?query=prova+linguagens+enem+2023"}],at:"Solucoes praticas",au:"https://www.youtube.com/@professornoslen/search?query=gabarito+linguagens+enem",ds:"Resolver questoes de provas anteriores"},
+  {f:"Provas Completas: Matematica 2023/24",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@xequematenem/search?query=prova+matematica+enem+2023"}],at:"Solucoes praticas",au:"https://www.youtube.com/@xequematenem/search?query=gabarito+matematica+enem",ds:"Resolver questoes de provas anteriores"},
+  {f:"Provas Completas: Humanas 2023/24",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/watch?v=LxuTxkHAXeQ"}],at:"Solucoes praticas",au:"https://www.youtube.com/watch?v=qldq5-Mxko8",ds:"Resolver questoes de provas anteriores"},
+  {f:"Provas Completas: Natureza 2023/24",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=prova+natureza+enem+2023"}],at:"Solucoes praticas",au:"https://www.youtube.com/@Descomplica/search?query=gabarito+natureza+enem",ds:"Resolver questoes de provas anteriores"},
+  {f:"Redacao Sem.17 + Espanhol",v:[{t:"Video sugerido 1",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@Descomplica/search?query=redacao+neurodiversidade+nota+1000"},{t:"Video sugerido 2",c:"",d:"ver duracao",e:"&#127909;",u:"https://www.youtube.com/@professornoslen/search?query=espanhol+questoes+dificeis+enem"}],at:"Faca a Redacao da semana",au:"",esp:{t:"Espanhol ENEM",u:"https://www.youtube.com/@professornoslen/search?query=gabarito+espanhol+enem+2024"},ds:"Resolver questoes de provas anteriores"}
+ ]},
+ {n:18,e:"&#127942;",t:"Semana 18",d:[
+  {f:"Dia 1",v:[],at:"Esse e o momento de ler suas anotacoes, beber agua, se alimentar bem e descansar. Boa prova :)",au:"",ds:"Esse e o momento de ler suas anotacoes, beber agua, se alimentar bem e descansar. Boa prova :)"},
+  {f:"Dia 2",v:[],at:"Esse e o momento de ler suas anotacoes, beber agua, se alimentar bem e descansar. Boa prova :)",au:"",ds:"Esse e o momento de ler suas anotacoes, beber agua, se alimentar bem e descansar. Boa prova :)"},
+  {f:"Dia 3",v:[],at:"Esse e o momento de ler suas anotacoes, beber agua, se alimentar bem e descansar. Boa prova :)",au:"",ds:"Esse e o momento de ler suas anotacoes, beber agua, se alimentar bem e descansar. Boa prova :)"},
+  {f:"Dia 4",v:[],at:"Esse e o momento de ler suas anotacoes, beber agua, se alimentar bem e descansar. Boa prova :)",au:"",ds:"Esse e o momento de ler suas anotacoes, beber agua, se alimentar bem e descansar. Boa prova :)"},
+  {f:"Dia 5",v:[],at:"Esse e o momento de ler suas anotacoes, beber agua, se alimentar bem e descansar. Boa prova :)",au:"",esp:{t:"Boa prova!",u:""},ds:"Esse e o momento de ler suas anotacoes, beber agua, se alimentar bem e descansar. Boa prova :)"}
+ ]}
+];
+</script>
+<script id="app">
+function updateCountdown(){
+  var e=new Date('2026-11-08T08:00:00'),s=new Date('2026-06-10T00:00:00'),n=new Date();
+  var t=e-s,r=e-n,d=Math.max(0,Math.ceil(r/86400000));
+  var p=Math.min(100,Math.max(0,((t-r)/t)*100));
+  document.getElementById('dc').textContent=d;
+  document.getElementById('dl').textContent=d===1?'dia':'dias';
+  document.getElementById('pf').style.width=p.toFixed(1)+'%';
+}
+updateCountdown();setInterval(updateCountdown,60000);
+
+var aS=null,aD=0;
+function getSaved(){try{return JSON.parse(localStorage.getItem('vk_done')||'{}')}catch(e2){return{}}}
+function toggleDone(k){var d=getSaved();d[k]=!d[k];localStorage.setItem('vk_done',JSON.stringify(d))}
+function isDone(k){return!!getSaved()[k]}
+
+function renderGrid(){
+  var g=document.getElementById('sg');g.innerHTML='';
+  SEMANAS.forEach(function(s,i){
+    var done=s.d.every(function(_,di){return isDone(i+'_'+di)});
+    var b=document.createElement('button');
+    b.className='sb'+(aS===i?' active':'');
+    b.innerHTML='<div class="se">'+s.e+'</div><div class="sn">Sem. '+s.n+'</div><div class="snm">'+s.t+'</div>'+(done?'<div class="sd">OK</div>':'');
+    b.addEventListener('click',function(idx){return function(){aS=idx;aD=0;renderGrid();renderDetail();document.getElementById('det').scrollIntoView({behavior:'smooth',block:'start'})}}(i));
+    g.appendChild(b);
+  });
+}
+
+function esc(str){
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderDetail(){
+  var det=document.getElementById('det');
+  if(aS===null){det.style.display='none';return;}
+  det.style.display='block';
+  var s=SEMANAS[aS],esp=ESP[aS],red=RED[aS],isSex=(aD===4);
+
+  var hdr=document.getElementById('shdr');
+  hdr.innerHTML='<div class="stag">Semana '+s.n+' de 18</div><h2>'+s.e+' '+esc(s.t)+'</h2><div class="sbadge">1 materia por dia | Redacao + Espanhol toda sexta</div>';
+
+  var tabs=document.getElementById('dtabs');tabs.innerHTML='';
+  s.d.forEach(function(d,di){
+    var done=isDone(aS+'_'+di);
+    var tab=document.createElement('button');
+    tab.className='dtab'+(di===aD?' active':'');
+    if(di===aD)tab.style.cssText='background:'+DC[di]+';border-color:'+DC[di]+';color:#000;';
+    tab.innerHTML=DE[di]+' '+DN[di]+(done?' OK':'')+(di===4?' (Red)':'');
+    tab.addEventListener('click',function(idx){return function(){aD=idx;renderDetail()}}(di));
+    tabs.appendChild(tab);
+  });
+
+  var dia=s.d[aD],dKey=aS+'_'+aD,doneNow=isDone(dKey),cor=DC[aD];
+  var videos=dia.v.map(function(v,vi){
+    return '<a class="vi" href="'+v.u+'" target="_blank" rel="noopener"><div class="vt" style="background:'+cor+'22">'+v.e+'</div><div class="vn"><div class="vtl">Video sugerido '+(vi+1)+'</div><div class="vm">'+v.d+'</div><div class="vc" style="color:'+cor+'">'+esc(v.c)+'</div></div></a>';
+  }).join('');
+
+  var exHtml='';
+  if(dia.ex){
+    exHtml='<div><div class="bt">EXERCICIO ESPECIAL</div><div class="exb"><div class="xtag">MISSAO ESPECIAL</div><div class="xtit">'+esc(dia.ex.tl)+'</div><div class="xtx">'+esc(dia.ex.tx)+'<br><br><a href="'+dia.ex.u+'" target="_blank">Ver exemplos no YouTube</a></div></div></div>';
+  }
+
+  var sexHtml='';
+  if(isSex){
+    sexHtml='<div><div class="bt">REDACAO DA SEMANA</div><div class="redb"><div class="rtag">Tema Semana '+s.n+'</div><div class="rtit">'+esc(red.t)+'</div><div class="rtx">'+esc(red.i)+'<br><br><a href="'+red.u+'" target="_blank">Pesquise na internet textos como base a respeito do tema</a></div></div></div>'
+    +'<div><div class="bt">ESPANHOL DO ENEM</div><div class="espb"><div class="etag">Exercicio Semana '+s.n+'</div><div class="etit">'+(dia.esp?esc(dia.esp.t):esc(esp.t))+'</div><div class="etx">'+(dia.esp?'':''+esc(esp.tx)+'<br><br>')+'<a href="'+(dia.esp?dia.esp.u:esp.u)+'" target="_blank">&#9654; Assistir no YouTube &#8594;</a></div></div></div>';
+  }
+
+  var doneBtn='<button class="cbtn'+(doneNow?' done':'')+'" id="cbtn_done" data-key="'+dKey+'">'+(doneNow?'Arrasou, Ana! &#10024; Missao concluida!':'Marcar como concluido &#128150;')+'</button>';
+
+  // Semana 18: mostrar apenas a mensagem
+  if(aS===17){
+    document.getElementById('mc').innerHTML='<div class="mb"><div class="dsb" style="text-align:center;padding:28px 20px;font-size:16px;font-weight:800;line-height:1.8">'+esc(dia.at)+'</div>'+doneBtn+'</div>';
+    attachDoneBtn();
+    return;
+  }
+  document.getElementById('mc').innerHTML=
+    '<div class="mhdr"><div class="dbadge" style="background:'+cor+'22;border:2px solid '+cor+'">'+DE[aD]+'</div>'
+    +'<div><div class="fl" style="color:'+cor+'">'+DN[aD]+'-feira</div><h3>'+esc(dia.f)+'</h3></div></div>'
+    +'<div class="mb">'
+    +'<div><div class="bt">VIDEOS SUGERIDOS (min 40 min)</div><div class="vl">'+videos+'</div></div>'
+    +'<div><div class="bt">ATIVIDADE PRATICA</div>'+(dia.au?'<a class="al" href="'+dia.au+'" target="_blank" rel="noopener" style="border-left-color:'+cor+'"><div class="at">Solucoes praticas</div><div class="as">Clique aqui para comecar &#8594;</div></a>':'<div class="al" style="border-left-color:'+cor+'"><div class="at">Solucoes praticas</div></div>')+(dia.au2?'<a class="al" href="'+dia.au2+'" target="_blank" rel="noopener" style="border-left-color:'+cor+';margin-top:6px"><div class="at">Link adicional 2</div><div class="as">Clique aqui &#8594;</div></a>':'')+(dia.au3?'<a class="al" href="'+dia.au3+'" target="_blank" rel="noopener" style="border-left-color:'+cor+';margin-top:6px"><div class="at">Link adicional 3</div><div class="as">Clique aqui &#8594;</div></a>':'')+(dia.au4?'<a class="al" href="'+dia.au4+'" target="_blank" rel="noopener" style="border-left-color:'+cor+';margin-top:6px"><div class="at">Link adicional 4</div><div class="as">Clique aqui &#8594;</div></a>':'')+'</div>'
+    +exHtml+sexHtml
+    +'<div><div class="bt">DESAFIO DO DIA</div><div class="dsb"><div class="dtxt">Resolver questoes de provas anteriores</div></div></div>'
+    +doneBtn
+    +'</div>';
+  attachDoneBtn();
+}
+
+function markDone(k){toggleDone(k);renderGrid();renderDetail();}
+function attachDoneBtn(){
+  var btn=document.getElementById('cbtn_done');
+  if(btn){btn.addEventListener('click',function(){markDone(btn.getAttribute('data-key'))});}
+}
+renderGrid();
+</script>
+</body>
+</html>
